@@ -1,0 +1,4 @@
+import type {Metadata} from "next";import "./globals.css";import {LanguageProvider} from "@/components/LanguageProvider";import {Header,Footer} from "@/components/Site";
+const site=process.env.NEXT_PUBLIC_SITE_URL||"https://example.com";
+export const metadata:Metadata={metadataBase:new URL(site),title:{default:"NexaSphere | Knowledge, Ideas & Discovery",template:"%s | NexaSphere"},description:"Explore useful articles about technology, education, Islamic knowledge, business, finance, lifestyle and more.",applicationName:"NexaSphere",openGraph:{type:"website",siteName:"NexaSphere",title:"NexaSphere",description:"Knowledge • Ideas • Discovery"},robots:{index:true,follow:true}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><LanguageProvider><Header/>{children}<Footer/></LanguageProvider></body></html>}

@@ -1,0 +1,3 @@
+import Link from "next/link";const cats=["Technology","Education","Islamic Knowledge","Business & Finance","News","Entertainment","Health & Lifestyle","Culture"];
+export const metadata={title:"Categories",description:"Browse NexaSphere topics and categories."};
+export default function Categories(){return <main className="page-wrap"><h1 className="page-title">Explore categories</h1><p className="muted">Choose a subject to discover related articles.</p><div className="category-grid">{cats.map(c=><Link className="category-tile" href={`/blog?category=${encodeURIComponent(c)}`} key={c}>{c}<span>Browse topic →</span></Link>)}</div></main>}
